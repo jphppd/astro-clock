@@ -9,7 +9,7 @@ m = moon_to_zodiac_4b_5_mod;
 scale([global_scale, global_scale, global_scale])
   difference() {
     default_gear(n, m);
-    hex_hole(apothem=zodiac_shaft_radius);
+    hex_hole(apothem=1.5 * zodiac_shaft_radius);
 
     rotate(360 / 12)for (theta = [0:360 / 6:360])
       circular_hole(r=5 / 8 * n * m / 2, theta=theta, radius=1 / 10 * n * m);

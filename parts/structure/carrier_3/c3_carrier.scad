@@ -19,7 +19,7 @@ clamp_angle = 360 / 10 + clock_to_sun_2_theta;
 module carrier_without_motor()
   difference() {
     union() {
-      base_structure_complete(sun_shaft_radius_c3_hub);
+      base_structure_complete(lunar_nodes_shaft_radius);
       rotate(moon_to_zodiac_theta)
         moon_to_zodiac();
       rotate(sun_to_moon_theta)

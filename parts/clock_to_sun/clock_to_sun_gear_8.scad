@@ -9,7 +9,7 @@ m = clock_to_sun_6b_7_8_mod;
 scale([global_scale, global_scale, global_scale])
   difference() {
     default_gear(n, m);
-    hex_hole(circumradius=sun_shaft_radius);
+    hex_hole(apothem=sun_shaft_radius);
 
     for (theta = [0:360 / 6:360])
       circular_hole(r=5 / 8 * n * m / 2, theta=theta, radius=1 / 10 * n * m);
