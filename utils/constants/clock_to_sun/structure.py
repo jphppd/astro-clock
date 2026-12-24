@@ -1,5 +1,7 @@
 import math
 from . import env
+from ..placement import Placement, gear_placements
+from ..structure import LAYERS
 
 
 def cosine_law_alpha(b, c, a):
@@ -83,3 +85,12 @@ DATA = {
     "dist_DE": rDE,
     "gears": env.DATA,
 }
+
+PLACEMENT = gear_placements("clock_to_sun", DATA, LAYERS["clock_to_sun"])
+
+PLACEMENT["sun_shaft"] = Placement(layer=LAYERS["clock_to_sun"] - 2)
+PLACEMENT["clock_to_sun_shaft"] = Placement(
+    radius=DATA["2_r"],
+    theta=DATA["theta"] + DATA["2_theta"],
+    layer=LAYERS["clock_to_sun"],
+)

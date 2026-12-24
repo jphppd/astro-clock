@@ -1,9 +1,13 @@
 import math
+from dataclasses import replace
 from math import pi
 import numpy as np
 from scipy.optimize import fsolve
 from . import env
+from ..constants import DATA as CONSTANTS
 from ..structure import DATA as STRUCT_DATA
+from ..structure import LAYERS
+from ..placement import Move, Placement, Rotate, gear_placements
 
 
 def cosine_law_a(b, c, alpha):
@@ -94,3 +98,23 @@ DATA = {
     "dist_d34": d34,
     "dist_d35": math.hypot(x5 - x3, y5 - y3),
 }
+
+PLACEMENT = gear_placements("sun_to_lunar_phases", DATA, LAYERS["sun_to_lunar_phases"])
+
+# Gear 6 and its shaft are perpendicular to the other shafts
+_BEVEL = (env.DATA["6_n"] / 2 + 1) * env.DATA["5b_6_mod"]
+_PERPENDICULAR = (
+    Move(x=CONSTANTS["gear_thickness"]),
+    Move(x=_BEVEL, z=_BEVEL),
+)
+
+PLACEMENT["sun_to_lunar_phases_gear_6"] = replace(
+    PLACEMENT["sun_to_lunar_phases_gear_6"],
+    after=(Rotate(-pi / 2, "X"), Rotate(pi / 2, "Y"), *_PERPENDICULAR),
+)
+PLACEMENT["lunar_phases_shaft"] = Placement(
+    radius=DATA["5_r"],
+    theta=DATA["theta"],
+    layer=LAYERS["sun_to_lunar_phases"],
+    after=(Rotate(-pi / 2, "Y"), *_PERPENDICULAR),
+)

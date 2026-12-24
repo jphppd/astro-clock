@@ -1,5 +1,7 @@
 from math import pi
 from . import env
+from ..placement import Placement, gear_placements
+from ..structure import LAYERS
 
 DATA = {
     "1_r": 0.0,
@@ -15,3 +17,7 @@ DATA = {
 }
 
 DATA["dist_12"] = DATA["2_r"]
+
+PLACEMENT = gear_placements("sun_to_moon", DATA, LAYERS["sun_to_moon"])
+
+PLACEMENT["moon_shaft"] = Placement(layer=LAYERS["sun_to_moon"] - 1)

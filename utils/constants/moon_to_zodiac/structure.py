@@ -1,6 +1,8 @@
 import math
 from math import pi, tau
 from . import env
+from ..placement import Placement, gear_placements
+from ..structure import LAYERS
 
 
 def cosine_law_a(b, c, alpha):
@@ -55,3 +57,7 @@ DATA["3_theta"] = DATA["2_theta"] - a213
 
 DATA["dist_12"] = d12
 DATA["dist_34"] = d34
+
+PLACEMENT = gear_placements("moon_to_zodiac", DATA, LAYERS["moon_to_zodiac"])
+
+PLACEMENT["zodiac_shaft"] = Placement(layer=LAYERS["moon_to_zodiac"] + 1)
